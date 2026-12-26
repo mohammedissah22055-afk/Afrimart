@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFRIMART — Africa's Online Marketplace</title>
+<style>
+:root{--green:#07552f;--orange:#f47716;--ink:#17251d;--muted:#66736b;--bg:#f6f8f5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid #e7ece8;position:sticky;top:0;z-index:2}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:26px;font-weight:900;letter-spacing:-1px;color:var(--green)}.brand span{color:var(--orange)}
+nav{display:flex;gap:20px;align-items:center}nav a{color:#34433a;text-decoration:none;font-size:14px}
+.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white}.outline{background:white;color:var(--green);border:1px solid #b8c9bd}
+.hero{background:linear-gradient(120deg,#073f27,#0c6739);color:white;padding:55px 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.eyebrow{color:#ffd29c;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.06;margin:12px 0}
+.hero p{color:#e0eee5;line-height:1.6;max-width:550px}
+.search{display:flex;background:white;padding:6px;border-radius:11px;max-width:600px;margin-top:24px}
+.search input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:none}
+.search button{background:var(--orange);color:#fff;border:0;border-radius:8px;padding:0 18px;font-weight:700}
+.hero-card{background:#fff;color:var(--green);border-radius:18px;padding:26px;text-align:center;box-shadow:0 16px 40px #002c1c55}
+.hero-card .cart{font-size:66px}.hero-card strong{display:block;font-size:21px;margin:8px 0}.hero-card small{color:var(--muted)}
+section{padding:34px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+h2{font-size:24px;margin:0}.muted{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:white;border:1px solid #e8eee9;border-radius:13px;padding:17px 8px;text-align:center;font-size:13px;font-weight:700}
+.cat b{display:block;font-size:27px;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;border:1px solid #e8eee9;border-radius:14px;overflow:hidden}
+.photo{height:140px;background:#edf3ee;display:grid;place-items:center;font-size:48px}
+.info{padding:13px}.info strong{display:block;margin-bottom:6px}.price{color:var(--green);font-weight:800}.place{font-size:12px;color:var(--muted);margin-top:6px}
+.sell{background:#fff4e9;border:1px solid #f8dfc8;border-radius:16px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.sell h2{margin-bottom:8px}.sell p{margin:0;color:#6e6257;font-size:14px;line-height:1.5}
+footer{background:#10291d;color:#dce9df;padding:28px 0;margin-top:30px;font-size:13px}
+footer .brand{color:white}footer p{color:#b9c9be}
+@media(max-width:760px){nav a{display:none}.hero-grid{grid-template-columns:1fr}.hero-card{display:none}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.sell{align-items:flex-start;flex-direction:column}.top{height:64px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">AFRI<span>MART</span></div>
+  <nav><a href="#categories">Categories</a><a href="#products">Explore</a><a href="#sell">Sell on Afrimart</a></nav>
+  <button class="btn outline" onclick="alert('Buyer and seller accounts will be added in the next build stage.')">Log in</button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Shop • Sell • Connect Across Africa</div>
+    <h1>Find it. Buy it.<br>Sell it on AFRIMART.</h1>
+    <p>A marketplace bringing buyers and sellers together across Africa. Discover everyday products, compare listings and connect with sellers.</p>
+    <div class="search"><input id="searchInput" placeholder="What are you looking for?"><button onclick="searchProducts()">Search</button></div>
+  </div>
+  <div class="hero-card"><div class="cart">🛒</div><strong>Africa's Online Marketplace</strong><small>One place to discover great finds and local sellers.</small></div>
+</div></section>
+<section id="categories"><div class="wrap">
+  <div class="section-head"><div><h2>Shop by category</h2><div class="muted">Explore popular departments</div></div></div>
+  <div class="categories">
+    <div class="cat"><b>📱</b>Phones & Tech</div><div class="cat"><b>👗</b>Fashion</div><div class="cat"><b>🏠</b>Home</div>
+    <div class="cat"><b>🚗</b>Vehicles</div><div class="cat"><b>💄</b>Beauty</div><div class="cat"><b>⚽</b>Sports</div>
+  </div>
+</div></section>
+<section id="products"><div class="wrap">
+  <div class="section-head"><div><h2>Featured listings</h2><div class="muted">Example products — sample listings for the homepage preview</div></div></div>
+  <div class="products" id="productGrid">
+    <article class="product" data-name="smartphone"><div class="photo">📱</div><div class="info"><strong>Smartphone</strong><div class="price">Price set by seller</div><div class="place">Sample listing • Ghana</div></div></article>
+    <article class="product" data-name="sneakers shoes"><div class="photo">👟</div><div class="info"><strong>Everyday sneakers</strong><div class="price">Price set by seller</div><div class="place">Sample listing • Nigeria</div></div></article>
+    <article class="product" data-name="chair furniture home"><div class="photo">🪑</div><div class="info"><strong>Home furniture</strong><div class="price">Price set by seller</div><div class="place">Sample listing • Kenya</div></div></article>
+    <article class="product" data-name="handbag fashion"><div class="photo">👜</div><div class="info"><strong>Fashion accessories</strong><div class="price">Price set by seller</div><div class="place">Sample listing • Ghana</div></div></article>
+  </div>
+  <p id="noResults" class="muted" style="display:none">No sample listings match that search.</p>
+</div></section>
+<section id="sell"><div class="wrap"><div class="sell"><div><h2>Have something to sell?</h2><p>Join the marketplace and reach buyers across Africa. Seller registration and product uploads are coming in the next build stage.</p></div><button class="btn primary" onclick="alert('Seller registration will be added in the next build stage.')">Start selling</button></div></div></section>
+</main>
+<footer><div class="wrap"><div class="brand">AFRI<span>MART</span></div><p>Shop • Sell • Connect Across Africa</p><div>© 2026 AFRIMART — Marketplace homepage preview.</div></div></footer>
+<script>
+function searchProducts(){
+ const q=document.getElementById('searchInput').value.toLowerCase().trim();
+ let shown=0;
+ document.querySelectorAll('.product').forEach(card=>{
+   const match=card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q);
+   card.style.display=match?'':'none'; if(match)shown++;
+ });
+ document.getElementById('noResults').style.display=shown?'none':'block';
+}
+</script>
+</body></html>

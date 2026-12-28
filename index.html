@@ -86,4 +86,16 @@ function searchProducts(){
  document.getElementById('noResults').style.display=shown?'none':'block';
 }
 </script>
-</body></html>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'YOUR_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log('Afrimart connected to Supabase!');
+</script></body></html>  

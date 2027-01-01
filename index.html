@@ -44,7 +44,7 @@ footer .brand{color:white}footer p{color:#b9c9be}
 <header><div class="wrap top">
   <div class="brand">AFRI<span>MART</span></div>
   <nav><a href="#categories">Categories</a><a href="#products">Explore</a><a href="#sell">Sell on Afrimart</a></nav>
-  <button class="btn outline" onclick="alert('Buyer and seller accounts will be added in the next build stage.')">Log in</button>
+<button class="btn outline" onclick="openAuth()">Log in</button>
 </div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid">
@@ -156,4 +156,57 @@ if (!data || data.length === 0)
 
 loadProducts();
 console.log('Afrimart connected to Supabase!');
-</script></body></html>  
+window.openAuth = async function() {
+  const action = prompt(
+    "Welcome to AFRIMART!\n\n1. Create Account\n2. Log In\n\nEnter 1 or 2:"
+  );
+
+  if (action !== "1" && action !== "2") return;
+
+  const email = prompt("Enter your email address:");
+  if (!email) return;
+
+  const password = prompt("Enter your password:");
+  if (!password) return;
+
+  if (action === "1") {
+    const role = prompt(
+      "Choose your account:\n\n1. Buyer\n2. Seller"
+    );
+
+    if (role !== "1" && role !== "2") return;
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          role: role === "1" ? "buyer" : "seller"
+        }
+      }
+    });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert(
+      "Account created! Check your email if confirmation is required."
+    );
+
+  } else {
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert("Welcome back to AFRIMART!");
+  }
+};</script></body></html>  
